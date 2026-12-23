@@ -1,4 +1,114 @@
 {
-  "version": 1,
-  "configured": false
+  "version": 1798013312009,
+  "configured": true,
+  "companyId": "30c84787-a14a-420e-b0a6-91e945ba451f",
+  "companySlug": "local-is-almost-lekka",
+  "billingPlanId": "free",
+  "siteMode": "commerce",
+  "layout": "modern",
+  "headerVariant": "split",
+  "footerVariant": "columns",
+  "brandColor": "#E11D48",
+  "secondaryColor": "#FB7185",
+  "pageContent": {
+    "about": {
+      "title": "About",
+      "heading": "About Local is almost lekka",
+      "intro": "Local is almost lekka focuses on tech & digital. We deliver nationwide across South Africa."
+    },
+    "contact": {
+      "title": "Contact",
+      "heading": "Contact Local is almost lekka",
+      "intro": "Questions, quotes, or orders — reach Local is almost lekka directly. We serve customers across South Africa. Your next step: Get in touch."
+    },
+    "shop": {
+      "title": "Shop",
+      "heading": "Products from Local is almost lekka",
+      "intro": "Browse tech & digital from Local is almost lekka. Ready to get in touch?"
+    }
+  },
+  "logoUrl": "/images/brand/logo.png",
+  "siteIcons": {
+    "faviconUrl": "/images/brand/favicon.ico",
+    "iconUrl": "/images/brand/icon.png",
+    "appleTouchIconUrl": "/images/brand/apple-icon.png",
+    "icon192Url": "/images/brand/icon-192.png",
+    "icon512Url": "/images/brand/icon-512.png",
+    "manifestUrl": "/images/brand/site.webmanifest"
+  },
+  "name": "Local is almost lekka",
+  "heroImageUrl": "/images/brand/hero-banner.jpg",
+  "description": "We offer a wide range of tech and digital products and services across South Africa.",
+  "policyPages": {
+    "shipping": {
+      "body": "# Shipping\n\nWe ship orders from Local is almost lekka. Delivery areas, timing, and any shipping fees are confirmed when you place your order.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "returns": {
+      "body": "# Returns & exchanges\n\nIf something isn't right with your order from Local is almost lekka, contact us and we'll work through returns or exchanges fairly.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "faq": {
+      "body": "# Frequently asked questions\n\n**How do I place an order?**\nBrowse products, add items to your cart, and complete checkout or send your enquiry.\n\n**How can I reach Local is almost lekka?**\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "privacy": {
+      "body": "# Privacy policy\n\nLocal is almost lekka respects your privacy. We use contact and order details only to fulfil orders and respond to enquiries.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "terms": {
+      "body": "# Terms of service\n\nBy using Local is almost lekka's website you agree to these terms. Product descriptions and prices may change; we aim to keep information accurate.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    }
+  },
+  "about": "Local is almost lekka focuses on tech & digital. We deliver nationwide across South Africa.",
+  "contact": {
+    "email": "testing2@gmail.com",
+    "phone": "+27725235515",
+    "addressLine": "Online only — no street address"
+  },
+  "pageHeroes": {
+    "home": {
+      "imageUrl": "/images/brand/hero-banner.jpg"
+    }
+  },
+  "storefront": {},
+  "social": {},
+  "productRefs": [],
+  "categoryId": "72d4606a-d3e8-47cc-9022-e13aba18e5a2",
+  "publishedAt": "2026-12-23T08:08:32.009Z",
+  "deployId": "deploy-1798013311905",
+  "preferredLanguage": "en",
+  "preferredLanguageLabel": "English",
+  "commerce": {
+    "paymentProviders": [
+      "cash"
+    ],
+    "flatRateShippingZar": 0,
+    "collectionEnabled": true,
+    "courierGuyRates": false,
+    "onlineCheckoutEnabled": false,
+    "whatsappEmailEnquiriesEnabled": true
+  },
+  "seo": {
+    "ogImageUrl": "/images/brand/hero-banner.jpg",
+    "noIndex": false
+  },
+  "integrations": {
+    "newsletterProvider": "backend"
+  },
+  "featureConsent": {
+    "whatsapp_email_enquiries": true,
+    "online_card_checkout": false,
+    "custom_domain": false,
+    "newsletter_signup": true,
+    "calcom_bookings": false,
+    "courier_guy_shipping": false,
+    "ai_assisted_edits": true,
+    "storefront_contact_form": true,
+    "storefront_about_page": true,
+    "storefront_shipping_page": true,
+    "storefront_returns_page": true,
+    "storefront_faq_page": true,
+    "storefront_privacy_page": true,
+    "storefront_terms_page": true,
+    "storefront_articles_promo": true,
+    "storefront_community_band": true,
+    "storefront_cookie_notice": true
+  }
 }
