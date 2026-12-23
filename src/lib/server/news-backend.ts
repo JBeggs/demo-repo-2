@@ -234,8 +234,16 @@ export async function serverListOwnerArticles(accessToken: string, companyId: st
   return normalizeApiList<NewsArticle>(payload);
 }
 
-async function ensureMockNewsDemoCatalog() {
+async function ensureMockNewsDemoCatalog(companySlug: string) {
   if (!mockApiEnabled() || mockArticles.length > 0) return;
+  if (companySlug === 'local-is-almost-lekka') {
+    const {
+      localAlmostLekkaArticles,
+      localAlmostLekkaNewsSections,
+    } = await import('@/lib/storefront/local-is-almost-lekka-news-content');
+    mockLoadPublishedArticles(localAlmostLekkaArticles, localAlmostLekkaNewsSections);
+    return;
+  }
   const { newsDemoArticles, newsDemoConfig } = await import('@/lib/storefront/news-demo-fixture');
   mockLoadPublishedArticles(newsDemoArticles, newsDemoConfig.news?.sections);
 }
@@ -258,7 +266,7 @@ export async function serverListPublishedArticles(companyId: string, companySlug
     throw new Error(`Backend returned ${forcedListStatus} for /news/articles/.`);
   }
   if (mockApiEnabled()) {
-    await ensureMockNewsDemoCatalog();
+    await ensureMockNewsDemoCatalog(companySlug);
     return mockArticles.filter((a) => a.status === 'published');
   }
   const { normalizeApiList } = await import('./normalize-api-list');

@@ -1,33 +1,21 @@
 {
-  "version": 1798013312009,
+  "version": 1,
   "configured": true,
   "companyId": "30c84787-a14a-420e-b0a6-91e945ba451f",
   "companySlug": "local-is-almost-lekka",
-  "billingPlanId": "free",
-  "siteMode": "commerce",
-  "layout": "modern",
+  "billingPlanId": "news",
+  "siteMode": "news",
+  "layout": "bold",
   "headerVariant": "split",
   "footerVariant": "columns",
-  "brandColor": "#E11D48",
-  "secondaryColor": "#FB7185",
-  "pageContent": {
-    "about": {
-      "title": "About",
-      "heading": "About Local is almost lekka",
-      "intro": "Local is almost lekka focuses on tech & digital. We deliver nationwide across South Africa."
-    },
-    "contact": {
-      "title": "Contact",
-      "heading": "Contact Local is almost lekka",
-      "intro": "Questions, quotes, or orders — reach Local is almost lekka directly. We serve customers across South Africa. Your next step: Get in touch."
-    },
-    "shop": {
-      "title": "Shop",
-      "heading": "Products from Local is almost lekka",
-      "intro": "Browse tech & digital from Local is almost lekka. Ready to get in touch?"
-    }
-  },
+  "brandColor": "#7A00DF",
+  "secondaryColor": "#007CBA",
+  "name": "Local is almost lekka",
+  "tagline": "Startup and technology news",
+  "description": "Reporting on the business of technology, startups, venture capital funding, and digital innovation — with stories that matter for South Africa and the wider tech world.",
+  "about": "Local is almost lekka is a technology news desk inspired by modern startup publishers: fast headlines, deep reporting on venture and AI, and practical coverage of apps and security. We ship context for founders, investors, and builders across South Africa and beyond.",
   "logoUrl": "/images/brand/logo.png",
+  "heroImageUrl": "/images/brand/hero-banner.jpg",
   "siteIcons": {
     "faviconUrl": "/images/brand/favicon.ico",
     "iconUrl": "/images/brand/icon.png",
@@ -36,51 +24,101 @@
     "icon512Url": "/images/brand/icon-512.png",
     "manifestUrl": "/images/brand/site.webmanifest"
   },
-  "name": "Local is almost lekka",
-  "heroImageUrl": "/images/brand/hero-banner.jpg",
-  "description": "We offer a wide range of tech and digital products and services across South Africa.",
-  "policyPages": {
-    "shipping": {
-      "body": "# Shipping\n\nWe ship orders from Local is almost lekka. Delivery areas, timing, and any shipping fees are confirmed when you place your order.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+  "pageContent": {
+    "home": {
+      "title": "Home",
+      "heading": "Latest technology headlines",
+      "intro": "Startups, venture, AI, apps, and security — curated for readers who want signal, not noise."
     },
-    "returns": {
-      "body": "# Returns & exchanges\n\nIf something isn't right with your order from Local is almost lekka, contact us and we'll work through returns or exchanges fairly.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    "about": {
+      "title": "About",
+      "heading": "About Local is almost lekka",
+      "intro": "We report on the business of technology with the pace of a daily tech desk and the clarity founders expect."
     },
-    "faq": {
-      "body": "# Frequently asked questions\n\n**How do I place an order?**\nBrowse products, add items to your cart, and complete checkout or send your enquiry.\n\n**How can I reach Local is almost lekka?**\nEmail: testing2@gmail.com · Phone: +27725235515"
-    },
-    "privacy": {
-      "body": "# Privacy policy\n\nLocal is almost lekka respects your privacy. We use contact and order details only to fulfil orders and respond to enquiries.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
-    },
-    "terms": {
-      "body": "# Terms of service\n\nBy using Local is almost lekka's website you agree to these terms. Product descriptions and prices may change; we aim to keep information accurate.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    "contact": {
+      "title": "Contact",
+      "heading": "Contact the newsroom",
+      "intro": "Tips, pitches, and press enquiries — reach Local is almost lekka directly. We serve readers across South Africa and internationally."
     }
   },
-  "about": "Local is almost lekka focuses on tech & digital. We deliver nationwide across South Africa.",
+  "pageHeroes": {
+    "home": {
+      "heading": "Startup and technology news",
+      "subline": "Latest headlines on startups, venture, AI, apps, and security."
+    }
+  },
+  "pageSeo": {
+    "home": {
+      "title": "Local is almost lekka | Startup and Technology News",
+      "metaDescription": "Reporting on technology, startups, venture capital funding, and digital innovation for South African readers and the global tech industry."
+    },
+    "blog": {
+      "title": "Latest news | Local is almost lekka",
+      "metaDescription": "The latest technology and startup headlines from Local is almost lekka."
+    },
+    "contact": {
+      "title": "Contact | Local is almost lekka",
+      "metaDescription": "Contact the Local is almost lekka newsroom for tips, press, and partnership enquiries."
+    },
+    "about": {
+      "title": "About | Local is almost lekka",
+      "metaDescription": "About Local is almost lekka — technology news covering startups, venture, AI, apps, and security."
+    }
+  },
+  "catalogSeo": {
+    "articleTitleTemplate": "{title} | {business}",
+    "articleDescriptionTemplate": "{excerpt}"
+  },
+  "news": {
+    "coverageAreas": "South Africa · startups · venture · AI · global tech",
+    "breakingHeadline": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+    "sections": [
+      { "slug": "startups", "name": "Startups", "color": "#7A00DF" },
+      { "slug": "venture", "name": "Venture", "color": "#006BA1" },
+      { "slug": "ai", "name": "AI", "color": "#000000" },
+      { "slug": "apps", "name": "Apps", "color": "#7C3AED" },
+      { "slug": "security", "name": "Security", "color": "#DC2626" },
+      { "slug": "apple", "name": "Apple", "color": "#555555" }
+    ],
+    "editors": [
+      { "slug": "sarah-perez", "name": "Sarah Perez" },
+      { "slug": "lucas-ropek", "name": "Lucas Ropek" },
+      { "slug": "julie-bort", "name": "Julie Bort" },
+      { "slug": "kirsten-korosec", "name": "Kirsten Korosec" },
+      { "slug": "tim-fernholz", "name": "Tim Fernholz" },
+      { "slug": "news-desk", "name": "News Desk" }
+    ]
+  },
+  "storefront": {
+    "announcementText": "Newsletters · Events · Disrupt — more from Local is almost lekka coming soon."
+  },
   "contact": {
     "email": "testing2@gmail.com",
     "phone": "+27725235515",
     "addressLine": "Online only — no street address"
   },
-  "pageHeroes": {
-    "home": {
-      "imageUrl": "/images/brand/hero-banner.jpg"
+  "social": {},
+  "policyPages": {
+    "faq": {
+      "body": "# Frequently asked questions\n\n**How do I pitch a story?**\nEmail the newsroom with a short summary, why it matters now, and who you can put us in touch with.\n\n**Do you cover South African startups only?**\nWe lead with stories that resonate locally and cover global tech when it affects builders and investors here.\n\n**How can I reach Local is almost lekka?**\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "privacy": {
+      "body": "# Privacy policy\n\nLocal is almost lekka respects your privacy. We use contact details only to respond to tips, newsletters, and reader enquiries.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
+    },
+    "terms": {
+      "body": "# Terms of service\n\nBy using Local is almost lekka's website you agree to these terms. Content is for informational purposes and may be updated.\n\nEmail: testing2@gmail.com · Phone: +27725235515"
     }
   },
-  "storefront": {},
-  "social": {},
   "productRefs": [],
   "categoryId": "72d4606a-d3e8-47cc-9022-e13aba18e5a2",
-  "publishedAt": "2026-12-23T08:08:32.009Z",
-  "deployId": "deploy-1798013311905",
+  "publishedAt": "2026-12-23T10:15:00.000Z",
+  "deployId": "deploy-site-clone-techcrunch",
   "preferredLanguage": "en",
   "preferredLanguageLabel": "English",
   "commerce": {
-    "paymentProviders": [
-      "cash"
-    ],
+    "paymentProviders": ["cash"],
     "flatRateShippingZar": 0,
-    "collectionEnabled": true,
+    "collectionEnabled": false,
     "courierGuyRates": false,
     "onlineCheckoutEnabled": false,
     "whatsappEmailEnquiriesEnabled": true
@@ -102,12 +140,12 @@
     "ai_assisted_edits": true,
     "storefront_contact_form": true,
     "storefront_about_page": true,
-    "storefront_shipping_page": true,
-    "storefront_returns_page": true,
+    "storefront_shipping_page": false,
+    "storefront_returns_page": false,
     "storefront_faq_page": true,
     "storefront_privacy_page": true,
     "storefront_terms_page": true,
-    "storefront_articles_promo": true,
+    "storefront_articles_promo": false,
     "storefront_community_band": true,
     "storefront_cookie_notice": true
   }
