@@ -1,3 +1,3 @@
-# About Fake Business Name
+# About Local is almost lekka
 
-Fake Business Name focuses on Bakery & food. We deliver nationwide across South Africa.
+Local is almost lekka focuses on tech & digital. We deliver nationwide across South Africa.
