@@ -1,6 +1,6 @@
 # Next merge checklist
 
-Companion notes for merging feature branches on **JBeggs/demo-repo-1** (standalone demo instance; no shared QA mirror repo).
+Companion notes for merging feature branches on **JBeggs/demo-repo-2** (standalone demo instance; no shared QA mirror repo).
 
 ## Go-live / owner setup
 

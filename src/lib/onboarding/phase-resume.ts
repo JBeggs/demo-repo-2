@@ -11,6 +11,7 @@ const PHASE_ORDER: OnboardingPhase[] = [
   'language',
   'choose_plan',
   'account_email',
+  'social_confirm',
   'account_names',
   'account_password',
   'company_name',
@@ -61,6 +62,14 @@ export function resolvePhaseFromAnswers(state: OnboardingState): OnboardingState
     jump('language');
     return { ...next, phase };
   }
+  if (
+    next.socialProfilePending &&
+    !next.socialAuthConfirmed &&
+    !next.socialProfileEditMode
+  ) {
+    jump('social_confirm');
+    return { ...next, phase };
+  }
   if (!next.billingPlanId) {
     jump('choose_plan');
     return { ...next, phase };
@@ -69,14 +78,27 @@ export function resolvePhaseFromAnswers(state: OnboardingState): OnboardingState
     jump('account_email');
     return { ...next, phase };
   }
+  if (next.socialProfileEditMode) {
+    if (next.socialEditPhase === 'email') {
+      jump('account_email');
+    } else {
+      jump('account_names');
+    }
+    return { ...next, phase };
+  }
   if (!next.firstName?.trim() || !next.lastName?.trim()) {
-    if (!next.ownerEmailUseExistingAccount && atOrBeforePhase(phase, 'account_names')) {
+    if (
+      (!next.ownerEmailUseExistingAccount || next.authMode === 'social') &&
+      atOrBeforePhase(phase, 'account_names')
+    ) {
       jump('account_names');
       return { ...next, phase };
     }
   }
   if (!next.password) {
-    if (atOrBeforePhase(phase, 'account_password')) {
+    if (next.authMode === 'social' && next.socialAuthConfirmed) {
+      // passwordless social account
+    } else if (atOrBeforePhase(phase, 'account_password')) {
       jump('account_password');
       return { ...next, phase };
     }

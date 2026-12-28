@@ -37,14 +37,16 @@ export function OnboardingBrandImagePicker({
   return (
     <div
       data-testid="onboarding-brand-image-picker"
-      className="space-y-3 border-t border-[var(--border)] px-4 py-3"
+      className="min-w-0 max-w-full space-y-3 border-t border-[var(--border)] px-3 py-3 sm:px-4"
     >
-      <p className="text-sm font-medium">{title}</p>
+      <p className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{title}</p>
       <div
+        data-testid={
+          banner ? 'onboarding-banner-image-grid' : 'onboarding-logo-image-grid'
+        }
         className={cn(
-          banner
-            ? 'grid max-h-[min(50vh,28rem)] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain'
-            : 'grid grid-cols-3 gap-2'
+          'min-w-0',
+          banner ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-3 gap-2'
         )}
       >
         {images.map((src, i) => {

@@ -33,6 +33,19 @@ import {
 } from '@/lib/onboarding/opening-turn';
 import { uiString } from '@/lib/i18n/onboarding-ui';
 import {
+  applySocialConfirmEdit,
+  applySocialConfirmYes,
+  clearSocialProfileEditMode,
+  reconcileAuthModeAfterEmailEdit,
+  socialConfirmAssistantMessage,
+} from '@/lib/onboarding/onboarding-social-flow';
+import {
+  isSocialConfirmEditIntent,
+  isSocialConfirmYesIntent,
+  socialConfirmEditLabel,
+  socialConfirmYesLabel,
+} from '@/lib/onboarding/social-auth-tokens';
+import {
   asScriptedChatLang,
   isScriptedChatLang,
   type ScriptedChatLang,
@@ -172,6 +185,11 @@ import {
   shouldIgnoreForSlotFilling,
   slotFillingUserInput,
 } from '@/lib/onboarding/onboarding-slot-input';
+import {
+  markPromptTurn,
+  markValidationTurn,
+  type OnboardingChatTurnResult,
+} from '@/lib/server/onboarding-chat-turn';
 
 function lastUserMessage(messages: ChatMessage[]): string {
   for (let i = messages.length - 1; i >= 0; i -= 1) {
@@ -444,16 +462,7 @@ function productLimitBlockedTurn(next: OnboardingState) {
 export function runScriptedOnboardingTurn(
   messages: ChatMessage[],
   state: OnboardingState = emptyOnboardingState()
-): {
-  assistantMessage: string;
-  state: OnboardingState;
-  quickReplies?: string[];
-  embedPricingPlans?: boolean;
-  pricingPlansSelectable?: boolean;
-  pricingPlans?: ReturnType<typeof buildOnboardingSelectablePlanCards>['plans'];
-  pricingPlansLead?: string;
-  selectedBillingPlanId?: OnboardingState['billingPlanId'];
-} {
+): OnboardingChatTurnResult {
   const input = lastUserMessage(messages);
   let next = resolvePhaseFromAnswers({ ...state, products: [...state.products] });
 
@@ -479,7 +488,7 @@ export function runScriptedOnboardingTurn(
   ) => {
     next.phase = phase;
     const opts = onboardingOptionsForPhase(phase, next);
-    return {
+    return markPromptTurn({
       assistantMessage: appendOptionsToMessage(
         assistantMessage,
         phase,
@@ -487,7 +496,7 @@ export function runScriptedOnboardingTurn(
       ),
       state: next,
       quickReplies: quickReplies ?? opts.options,
-    };
+    });
   };
 
   if (rawInput === ONBOARDING_CHANGE_PLAN_TOKEN) {
@@ -610,13 +619,47 @@ export function runScriptedOnboardingTurn(
     }
     case 'choose_plan': {
       const langCode = scriptedLang(next);
-      return choosePlanEmbed(
+      const embedded = choosePlanEmbed(
         next,
         uiString(langCode, rawInput ? 'choosePlanInvalid' : 'choosePlanPrompt')
       );
+      return rawInput ? markValidationTurn(embedded) : markPromptTurn(embedded);
     }
     case 'account_email': {
       const langCode = scriptedLang(next);
+      if (next.socialProfileEditMode && next.socialEditPhase === 'email') {
+        const baselineEmail = next.socialEditOriginalEmail?.trim() || next.email?.trim() || '';
+        if (rawInput?.trim()) {
+          const parsed = parseEmailInput(rawInput);
+          if (!parsed.ok) {
+            return markValidationTurn({
+              assistantMessage: messageForQuickReplyIntent(
+                { kind: 'invalid', reason: 'email' },
+                next.chatLanguage
+              ),
+              quickReplies: [],
+              state: next,
+            });
+          }
+          const previousEmail = baselineEmail || next.email;
+          next.email = parsed.value;
+          next = reconcileAuthModeAfterEmailEdit(next, previousEmail, parsed.value);
+          next = clearSocialProfileEditMode(next);
+          if (next.authMode === 'password') {
+            return advance('account_password', uiString(langCode, 'accountPasswordPrompt'));
+          }
+          return advance(
+            'company_name',
+            assistantMessage(langCode, 'companyNamePrompt')
+          );
+        }
+        const current = next.email?.trim() || '—';
+        return {
+          assistantMessage: `${uiString(langCode, 'accountEmailPrompt')}\n(${current})`,
+          quickReplies: [],
+          state: next,
+        };
+      }
       if (rawInput) {
         if (isOwnerEmailMyAccountIntent(rawInput, next.chatLanguage)) {
           const email = next.pendingOwnerEmail || next.ownerEmailRegistration?.email;
@@ -655,11 +698,11 @@ export function runScriptedOnboardingTurn(
         }
         if (intent.kind === 'invalid') {
           const opts = onboardingOptionsForPhase('account_email', next);
-          return {
+          return markValidationTurn({
             assistantMessage: messageForQuickReplyIntent(intent, next.chatLanguage),
             quickReplies: opts.options,
             state: next,
-          };
+          });
         }
         if (intent.kind === 'value') {
           if (isOwnerEmailMyAccountIntent(intent.value, next.chatLanguage)) {
@@ -691,14 +734,14 @@ export function runScriptedOnboardingTurn(
           const parsed = parseEmailInput(intent.value);
           if (!parsed.ok) {
             const opts = onboardingOptionsForPhase('account_email', next);
-            return {
+            return markValidationTurn({
               assistantMessage: messageForQuickReplyIntent(
                 { kind: 'invalid', reason: 'email' },
                 next.chatLanguage
               ),
               quickReplies: opts.options,
               state: next,
-            };
+            });
           }
           const stamp = next.ownerEmailRegistration;
           const fresh =
@@ -718,7 +761,9 @@ export function runScriptedOnboardingTurn(
               };
             }
             if (stamp?.email === parsed.value && stamp.available === true) {
+              const previousEmail = next.email;
               next.email = parsed.value;
+              next = reconcileAuthModeAfterEmailEdit(next, previousEmail, parsed.value);
               next.pendingOwnerEmail = undefined;
               next.ownerEmailUseExistingAccount = false;
               return advance('account_names', uiString(langCode, 'accountFirstNamePrompt'));
@@ -740,7 +785,9 @@ export function runScriptedOnboardingTurn(
               },
             };
           }
+          const previousEmail = next.email;
           next.email = parsed.value;
+          next = reconcileAuthModeAfterEmailEdit(next, previousEmail, parsed.value);
           next.pendingOwnerEmail = undefined;
           next.ownerEmailUseExistingAccount = false;
           return advance('account_names', uiString(langCode, 'accountFirstNamePrompt'));
@@ -753,24 +800,90 @@ export function runScriptedOnboardingTurn(
         state: next,
       };
     }
+    case 'social_confirm': {
+      const langCode = scriptedLang(next);
+      if (rawInput) {
+        if (isSocialConfirmYesIntent(rawInput, next.chatLanguage)) {
+          next = applySocialConfirmYes(next);
+          if (next.phase === 'company_name') {
+            return advance(
+              'company_name',
+              assistantMessage(langCode, 'companyNamePrompt')
+            );
+          }
+          return advance(
+            'account_names',
+            uiString(
+              langCode,
+              next.firstName?.trim() ? 'accountLastNamePrompt' : 'accountFirstNamePrompt'
+            )
+          );
+        }
+        if (isSocialConfirmEditIntent(rawInput, next.chatLanguage)) {
+          next = applySocialConfirmEdit(next);
+          const currentFirst = next.firstName?.trim();
+          const editPrompt = currentFirst
+            ? `${uiString(langCode, 'accountFirstNamePrompt')}\n(${currentFirst})`
+            : uiString(langCode, 'accountFirstNamePrompt');
+          return advance('account_names', editPrompt);
+        }
+      }
+      return {
+        assistantMessage: socialConfirmAssistantMessage(next),
+        quickReplies: [
+          socialConfirmYesLabel(next.chatLanguage),
+          socialConfirmEditLabel(next.chatLanguage),
+        ],
+        state: next,
+      };
+    }
     case 'account_names': {
       const langCode = scriptedLang(next);
-      if (next.ownerEmailUseExistingAccount) {
+      if (next.ownerEmailUseExistingAccount && next.authMode !== 'social') {
         return advance('account_password', uiString(langCode, 'accountPasswordPrompt'));
       }
+      const socialEdit = Boolean(next.socialProfileEditMode);
+      const editStep = next.socialEditPhase ?? 'first_name';
       // Two separate questions: first name, then surname. Never asked together.
-      const askingSurname = Boolean(next.firstName?.trim());
+      const askingSurname = socialEdit
+        ? editStep === 'last_name'
+        : Boolean(next.firstName?.trim());
       if (rawInput?.trim()) {
         const parsed = parseOwnerAccountName(rawInput);
         if (!parsed) {
-          return {
+          return markValidationTurn({
             assistantMessage: uiString(
               langCode,
               askingSurname ? 'accountLastNameInvalid' : 'accountFirstNameInvalid'
             ),
             quickReplies: [],
             state: next,
-          };
+          });
+        }
+        if (socialEdit) {
+          if (editStep === 'first_name') {
+            next.firstName = parsed;
+            next.socialEditPhase = 'last_name';
+            const current = next.lastName?.trim();
+            return {
+              assistantMessage: current
+                ? `${uiString(langCode, 'accountLastNamePrompt')}\n(${current})`
+                : uiString(langCode, 'accountLastNamePrompt'),
+              quickReplies: [],
+              state: next,
+            };
+          }
+          if (editStep === 'last_name') {
+            next.lastName = parsed;
+            next.socialEditPhase = 'email';
+            next.phase = 'account_email';
+            const currentEmail = next.email?.trim() || '—';
+            return {
+              assistantMessage: `${uiString(langCode, 'accountEmailPrompt')}\n(${currentEmail})`,
+              quickReplies: [],
+              state: next,
+            };
+          }
         }
         if (!askingSurname) {
           next.firstName = parsed;
@@ -781,10 +894,46 @@ export function runScriptedOnboardingTurn(
           };
         }
         next.lastName = parsed;
+        if (next.authMode === 'social') {
+          return advance(
+            'company_name',
+            assistantMessage(langCode, 'companyNamePrompt')
+          );
+        }
         return advance('account_password', uiString(langCode, 'accountPasswordPrompt'));
       }
-      if (next.firstName?.trim() && next.lastName?.trim()) {
+      if (
+        !socialEdit &&
+        next.firstName?.trim() &&
+        next.lastName?.trim()
+      ) {
+        if (next.authMode === 'social') {
+          return advance(
+            'company_name',
+            assistantMessage(langCode, 'companyNamePrompt')
+          );
+        }
         return advance('account_password', uiString(langCode, 'accountPasswordPrompt'));
+      }
+      if (socialEdit && editStep === 'first_name') {
+        const current = next.firstName?.trim();
+        return {
+          assistantMessage: current
+            ? `${uiString(langCode, 'accountFirstNamePrompt')}\n(${current})`
+            : uiString(langCode, 'accountFirstNamePrompt'),
+          quickReplies: [],
+          state: next,
+        };
+      }
+      if (socialEdit && editStep === 'last_name') {
+        const current = next.lastName?.trim();
+        return {
+          assistantMessage: current
+            ? `${uiString(langCode, 'accountLastNamePrompt')}\n(${current})`
+            : uiString(langCode, 'accountLastNamePrompt'),
+          quickReplies: [],
+          state: next,
+        };
       }
       return {
         assistantMessage: uiString(
@@ -876,14 +1025,14 @@ export function runScriptedOnboardingTurn(
         if (field === 'social' && !isOnboardingSkipIntent(slotInput, next.chatLanguage)) {
           const url = parseHttpUrlInput(slotInput);
           if (!url.ok) {
-            return {
+            return markValidationTurn({
               assistantMessage: messageForQuickReplyIntent(
                 { kind: 'invalid', reason: 'url' },
                 next.chatLanguage
               ),
               quickReplies: onboardingOptionsForPhase('business_context', next).options,
               state: next,
-            };
+            });
           }
           next = applyContextInput(next, field, url.value);
         } else {
@@ -1071,14 +1220,14 @@ export function runScriptedOnboardingTurn(
           // comma-separated email + phone in one message
         } else if (intent?.kind === 'invalid') {
           const field = next.contactCollectField === 'phone' ? 'phone' : 'email';
-          return {
+          return markValidationTurn({
             assistantMessage: messageForQuickReplyIntent(
               { kind: 'invalid', reason: field },
               next.chatLanguage
             ),
             quickReplies: onboardingOptionsForPhase('contact', next).options,
             state: next,
-          };
+          });
         }
         if (isUseOwnerEmailContactIntent(text, next.email)) {
           next.contactEmail = next.email;
@@ -1138,11 +1287,11 @@ export function runScriptedOnboardingTurn(
       const text = (normalizedInput || rawInput).trim();
       const intent = text ? interpretQuickReply(text, 'social', next) : null;
       if (intent?.kind === 'invalid') {
-        return {
+        return markValidationTurn({
           assistantMessage: messageForQuickReplyIntent(intent, next.chatLanguage),
           quickReplies: [],
           state: next,
-        };
+        });
       }
       if (next.socialAwaitingLink && text) {
         const url = parseHttpUrlInput(text);
@@ -1155,14 +1304,14 @@ export function runScriptedOnboardingTurn(
           next.socialAwaitingLink = undefined;
           return advance('brand_colors', assistantMessage(langCode, 'pickBrandColourStorefront'));
         }
-        return {
+        return markValidationTurn({
           assistantMessage: messageForQuickReplyIntent(
             { kind: 'invalid', reason: 'url' },
             next.chatLanguage
           ),
           quickReplies: [],
           state: next,
-        };
+        });
       }
       if (isOnboardingSkipIntent(text, next.chatLanguage) || text === 'skip') {
         next.socialAwaitingLink = undefined;
@@ -1179,14 +1328,14 @@ export function runScriptedOnboardingTurn(
           return advance('brand_colors', assistantMessage(langCode, 'pickBrandColourStorefront'));
         }
         if (text.length > 0) {
-          return {
+          return markValidationTurn({
             assistantMessage: messageForQuickReplyIntent(
               { kind: 'invalid', reason: 'url' },
               next.chatLanguage
             ),
             quickReplies: onboardingOptionsForPhase('social', next).options,
             state: next,
-          };
+          });
         }
       }
       const opts = onboardingOptionsForPhase('social', next);
@@ -1811,11 +1960,11 @@ export function runScriptedOnboardingTurn(
       if (rawInput?.trim()) {
         const parsed = parseHttpUrlInput(rawInput.trim());
         if (!parsed.ok) {
-          return {
+          return markValidationTurn({
             assistantMessage: assistantMessage(langCal, 'calcomBookingInvalid'),
             quickReplies: [],
             state: next,
-          };
+          });
         }
         next.calcomBookingUrl = parsed.value;
       }
@@ -1858,20 +2007,20 @@ export function runScriptedOnboardingTurn(
       if (!quoted.ok) {
         const cleared = applyCustomDomainQuoteToState(next, null);
         if (quoted.error === 'unsupported_tld') {
-          return {
+          return markValidationTurn({
             assistantMessage: assistantMessage(langDom, 'customDomainUnsupportedTld', {
               priceList,
             }),
             quickReplies: [],
             state: { ...cleared, phase: 'custom_domain_name' },
-          };
+          });
         }
         if (quoted.error === 'invalid_host') {
-          return {
+          return markValidationTurn({
             assistantMessage: assistantMessage(langDom, 'customDomainInvalidHost', { priceList }),
             quickReplies: [],
             state: { ...cleared, phase: 'custom_domain_name' },
-          };
+          });
         }
         return {
           assistantMessage: assistantMessage(langDom, 'customDomainTypePrompt', { priceList }),

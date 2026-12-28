@@ -8,7 +8,7 @@ export type CommitFile = {
 };
 
 export function parseGithubRepoEnv(): { owner: string; repo: string } {
-  const slug = (process.env.GITHUB_REPO || 'JBeggs/demo-repo-1').trim();
+  const slug = (process.env.GITHUB_REPO || 'JBeggs/demo-repo-2').trim();
   if (slug.includes('://') || /^github\.com\//i.test(slug)) {
     throw new Error('GITHUB_REPO must be owner/repo');
   }
