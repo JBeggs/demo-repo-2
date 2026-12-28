@@ -1,7 +1,7 @@
 # Verification test report
 
 **Branch:** `cursor/plan-product-limits-scroll-9e87`  
-**Integration:** `JBeggs/demo-repo-1` @ branch under test  
+**Integration:** `JBeggs/demo-repo-2` @ branch under test  
 **Real backend API:** `https://3pillars.pythonanywhere.com/api`  
 **Production URL (demo):** deploy URL for this repo’s linked Vercel project
 
