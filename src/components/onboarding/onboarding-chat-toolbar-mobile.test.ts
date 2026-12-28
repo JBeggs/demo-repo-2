@@ -2,39 +2,44 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-describe('OnboardingChatToolbar mobile clone affordance', () => {
-  it('shows a short assistant title on narrow viewports', () => {
-    const src = readFileSync('src/components/onboarding/onboarding-chat-toolbar.tsx', 'utf8');
-    assert.match(src, /assistantTitleMobile[\s\S]*whitespace-nowrap[\s\S]*sm:hidden/);
-    assert.match(src, /assistantTitle[\s\S]*hidden[\s\S]*sm:inline/);
-    assert.match(src, /Sparkles[\s\S]*hidden[\s\S]*sm:block/);
-    assert.match(src, /max-\[380px\]:gap-0\.5/);
-  });
-  it('exposes Clone a site on narrow viewports with a dedicated mobile control', () => {
-    const src = readFileSync('src/components/onboarding/onboarding-chat-toolbar.tsx', 'utf8');
-    assert.match(src, /data-testid="onboarding-clone-site-mobile"[\s\S]*sm:hidden/);
-    assert.match(src, /data-testid="onboarding-clone-site"[\s\S]*hidden[\s\S]*sm:inline-flex/);
-    assert.doesNotMatch(
-      src,
-      /onCloneSite[\s\S]*className="hidden min-h-11 whitespace-nowrap gap-1\.5 text-xs sm:inline-flex"(?![\s\S]*onboarding-clone-site-mobile)/
-    );
+describe('terminal log panel site reset', () => {
+  it('renders SiteResetControl in the chat footer when the site is launched', () => {
+    const src = readFileSync('src/components/onboarding/onboarding-terminal-log-panel.tsx', 'utf8');
+    assert.match(src, /SiteResetControl/);
+    assert.match(src, /variant="terminal"/);
+    assert.match(src, /siteLaunched\s*\?/);
+    assert.match(src, /chatLang/);
   });
 
-  it('only renders clone controls when showCloneSite is true and onCloneSite is set', () => {
-    const src = readFileSync('src/components/onboarding/onboarding-chat-toolbar.tsx', 'utf8');
-    assert.match(src, /showCloneSite\s*&&\s*onCloneSite/);
-    assert.match(src, /showCloneSite\s*=\s*false/);
+  it('uses terminal monochrome styling and min-h-11 tap targets', () => {
+    const src = readFileSync('src/components/onboarding/site-reset-control.tsx', 'utf8');
+    assert.match(src, /variant\?: 'default' \| 'terminal'/);
+    assert.match(src, /site-reset-control-terminal/);
+    assert.match(src, /min-h-11/);
+    assert.match(src, /--terminal-border/);
+  });
+});
+
+describe('terminal log panel clone affordance', () => {
+  it('exposes Clone a site on narrow and desktop in the chat log panel', () => {
+    const src = readFileSync('src/components/onboarding/onboarding-terminal-log-panel.tsx', 'utf8');
     assert.match(src, /data-testid="onboarding-clone-site-mobile"/);
     assert.match(src, /data-testid="onboarding-clone-site"/);
-    const gatedBlock = src.match(
-      /\{!siteLaunched && showCloneSite && onCloneSite && \([\s\S]*?onboarding-clone-site-mobile[\s\S]*?onboarding-clone-site[\s\S]*?\)\s*\}/
-    );
-    assert.ok(gatedBlock, 'expected clone buttons inside showCloneSite gate');
+    assert.match(src, /sm:inline-flex/);
+    assert.match(src, /showCloneSite\s*&&\s*onCloneSite/);
   });
 
   it('review panel footer exposes Clone a site next to launch', () => {
     const src = readFileSync('src/components/onboarding/onboarding-review-panel.tsx', 'utf8');
     assert.match(src, /data-testid="onboarding-review-clone-site"/);
     assert.match(src, /showCloneSite\s*&&\s*onCloneSite/);
+  });
+});
+
+describe('onboarding entry skips first-visit walkthrough', () => {
+  it('lands on the wizard on first visit', () => {
+    const src = readFileSync('src/components/onboarding/onboarding-entry.tsx', 'utf8');
+    assert.match(src, /setView\(\{ kind: 'wizard' \}\)/);
+    assert.doesNotMatch(src, /kind: 'walkthrough', mode: 'first-visit'/);
   });
 });

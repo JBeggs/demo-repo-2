@@ -74,6 +74,17 @@ export type UiKey =
   | 'accountLastNamePrompt'
   | 'accountLastNameInvalid'
   | 'accountPasswordPrompt'
+  | 'socialOrEnterEmail'
+  | 'socialContinueWith'
+  | 'socialConfirmPrompt'
+  | 'socialConfirmProviderLine'
+  | 'socialConfirmNameLine'
+  | 'socialConfirmEmailLine'
+  | 'socialConfirmMissingSurnameNote'
+  | 'socialConfirmYesContinue'
+  | 'socialConfirmEditDetails'
+  | 'socialAuthExpired'
+  | 'socialAuthFailed'
   | 'passwordFieldPlaceholder'
   | 'savePassword'
   | 'passwordSaved'
@@ -142,6 +153,25 @@ export type UiKey =
   | 'productsAddAnother'
   | 'productsUseDraftDescription'
   | 'checkMyAnswers'
+  | 'terminalStepCounter'
+  | 'terminalPreviewOpen'
+  | 'terminalPreviewClose'
+  | 'terminalPreviewTitle'
+  | 'terminalChatOpen'
+  | 'terminalChatClose'
+  | 'terminalLogTitle'
+  | 'terminalBack'
+  | 'terminalNext'
+  | 'cloneSite'
+  | 'clonePanelDescription'
+  | 'cloneCapturedSummaryTitle'
+  | 'cloneWebsiteUrlLabel'
+  | 'cloneUrlHintPublic'
+  | 'cloneAdaptNotesLabel'
+  | 'cloneAdaptNotesOptional'
+  | 'cloneAnalyzeSite'
+  | 'cloneBackToWizard'
+  | 'cloneAnalyzing'
   | 'answerReviewIntro'
   | 'answerReviewReviewing'
   | 'answerReviewNoIssues'
@@ -351,6 +381,17 @@ export const ONBOARDING_UI_KEYS: UiKey[] = [
   'accountLastNamePrompt',
   'accountLastNameInvalid',
   'accountPasswordPrompt',
+  'socialOrEnterEmail',
+  'socialContinueWith',
+  'socialConfirmPrompt',
+  'socialConfirmProviderLine',
+  'socialConfirmNameLine',
+  'socialConfirmEmailLine',
+  'socialConfirmMissingSurnameNote',
+  'socialConfirmYesContinue',
+  'socialConfirmEditDetails',
+  'socialAuthExpired',
+  'socialAuthFailed',
   'passwordFieldPlaceholder',
   'savePassword',
   'passwordSaved',
@@ -693,6 +734,17 @@ export const ONBOARDING_UI_EN: Record<UiKey, string> = {
   planUpgradeProductHint: 'Upgrade your plan to add more products, or finish adding products later.',
   changePlanButton: 'Change plan',
   accountEmailPrompt: 'What email should we use for your owner account?',
+  socialOrEnterEmail: 'or enter your email',
+  socialContinueWith: 'Continue with {provider}',
+  socialConfirmPrompt: 'Is this right?',
+  socialConfirmProviderLine: 'Signed in with {provider}',
+  socialConfirmNameLine: 'Name: {name}',
+  socialConfirmEmailLine: 'Email: {email}',
+  socialConfirmMissingSurnameNote: 'We did not get a surname from {provider} — you can add it on the next step.',
+  socialConfirmYesContinue: 'Yes, continue',
+  socialConfirmEditDetails: 'Edit details',
+  socialAuthExpired: 'Your social sign-in expired. Please sign in with your provider again.',
+  socialAuthFailed: 'Social sign-in failed. Try again or enter your email below.',
   accountFirstNamePrompt: 'What is your first name? (e.g. Alex)',
   accountFirstNameInvalid: 'Enter your first name (no numbers or email addresses).',
   accountLastNamePrompt: 'And what is your surname? (e.g. Johnson)',
@@ -710,6 +762,26 @@ export const ONBOARDING_UI_EN: Record<UiKey, string> = {
   voiceListeningLabel: 'Listening… tap to stop',
   voiceListeningStop: 'Stop listening',
   checkMyAnswers: 'Check my answers',
+  terminalStepCounter: '{section}/{sections} · {step}/{steps}',
+  terminalPreviewOpen: 'Preview',
+  terminalPreviewClose: 'Close',
+  terminalPreviewTitle: 'Live preview',
+  terminalChatOpen: 'Chat',
+  terminalChatClose: 'Close',
+  terminalLogTitle: 'Chat log',
+  terminalBack: 'Back',
+  terminalNext: 'Next',
+  cloneSite: 'Clone a site',
+  clonePanelDescription:
+    'Paste any public website URL to crawl key pages and extract content, then launch a Cursor build that adapts it for your brand.',
+  cloneCapturedSummaryTitle: 'Onboarding context included in the clone build',
+  cloneWebsiteUrlLabel: 'Website URL',
+  cloneUrlHintPublic: 'Public http:// or https:// only.',
+  cloneAdaptNotesLabel: 'Adaptation notes',
+  cloneAdaptNotesOptional: '(optional)',
+  cloneAnalyzeSite: 'Analyze site',
+  cloneBackToWizard: 'Back to chat wizard',
+  cloneAnalyzing: 'Crawling pages and analyzing the site…',
   answerReviewIntro:
     'We suggest fixes only — nothing changes until you accept them. This uses the same free setup AI as onboarding chat (not your monthly owner AI edits).',
   answerReviewReviewing: 'Reviewing your answers…',
@@ -936,6 +1008,17 @@ const af: Record<UiKey, string> = {
     'Gradeer jou plan op om meer produkte by te voeg, of maak later klaar met produkte.',
   changePlanButton: 'Verander plan',
   accountEmailPrompt: 'Watter e-pos vir jou eienaarsrekening?',
+  socialOrEnterEmail: 'of tik jou e-pos',
+  socialContinueWith: 'Gaan voort met {provider}',
+  socialConfirmPrompt: 'Is dit reg?',
+  socialConfirmProviderLine: 'Aangemeld met {provider}',
+  socialConfirmNameLine: 'Naam: {name}',
+  socialConfirmEmailLine: 'E-pos: {email}',
+  socialConfirmMissingSurnameNote: 'Ons het geen van van {provider} gekry nie — jy kan dit op die volgende stap byvoeg.',
+  socialConfirmYesContinue: 'Ja, gaan voort',
+  socialConfirmEditDetails: 'Wysig besonderhede',
+  socialAuthExpired: 'Jou sosiale aanmelding het verval. Meld weer met jou verskaffer aan.',
+  socialAuthFailed: 'Sosiale aanmelding het misluk. Probeer weer of tik jou e-pos hieronder.',
   accountFirstNamePrompt: 'Wat is jou voornaam? (bv. Alex)',
   accountFirstNameInvalid: 'Voer jou voornaam in (geen syfers of e-posadresse nie).',
   accountLastNamePrompt: 'En wat is jou van? (bv. Johnson)',
@@ -1031,6 +1114,26 @@ const af: Record<UiKey, string> = {
   voiceListeningLabel: 'Luister… tik om te stop',
   voiceListeningStop: 'Stop luister',
   checkMyAnswers: 'Gaan jou antwoorde na',
+  terminalStepCounter: '{section}/{sections} · {step}/{steps}',
+  terminalPreviewOpen: 'Voorskou',
+  terminalPreviewClose: 'Maak toe',
+  terminalPreviewTitle: 'Lewendige voorskou',
+  terminalChatOpen: 'Klets',
+  terminalChatClose: 'Maak toe',
+  terminalLogTitle: 'Kletslog',
+  terminalBack: 'Terug',
+  terminalNext: 'Volgende',
+  cloneSite: 'Kloon ’n werf',
+  clonePanelDescription:
+    'Plak enige publieke werf-URL om sleutelbladsye te besoek en inhoud te onttrek, en begin dan ’n Cursor-bou wat dit vir jou handelsmerk aanpas.',
+  cloneCapturedSummaryTitle: 'Opstelling-konteks ingesluit by die kloon-bou',
+  cloneWebsiteUrlLabel: 'Werf-URL',
+  cloneUrlHintPublic: 'Slegs publieke http:// of https://.',
+  cloneAdaptNotesLabel: 'Aanpassingsnotas',
+  cloneAdaptNotesOptional: '(opsioneel)',
+  cloneAnalyzeSite: 'Ontleed werf',
+  cloneBackToWizard: 'Terug na klets-wizard',
+  cloneAnalyzing: 'Besoek bladsye en ontleed die werf…',
   answerReviewIntro:
     'Ons stel slegs regstellings voor — niks verander totdat jy aanvaar nie. Dieselfde gratis opstel-KI as die klets (nie jou maandelikse eienaars-KI-redigeringe nie).',
   answerReviewReviewing: 'Jou antwoorde word nagegaan…',
@@ -1256,6 +1359,17 @@ const zu: Record<UiKey, string> = {
     'Thuthukisa uhlelo lwakho ukuze wengeze imikhiqizo eminingi, noma qeda kamuva.',
   changePlanButton: 'Shintsha uhlelo',
   accountEmailPrompt: 'Iliphi i-imeyili yomninimboni?',
+  socialOrEnterEmail: 'noma faka i-imeyili yakho',
+  socialContinueWith: 'Qhubeka nge-{provider}',
+  socialConfirmPrompt: 'Ingabe kulungile?',
+  socialConfirmProviderLine: 'Ungene nge-{provider}',
+  socialConfirmNameLine: 'Igama: {name}',
+  socialConfirmEmailLine: 'I-imeyili: {email}',
+  socialConfirmMissingSurnameNote: 'Asitholanga isibongo ku-{provider} — ungakwengeza esinyathelweni esilandelayo.',
+  socialConfirmYesContinue: 'Yebo, qhubeka',
+  socialConfirmEditDetails: 'Hlela imininingwane',
+  socialAuthExpired: 'Ukungena kwakho kwezokuxhumana kuphelelwe yisikhathi. Ngicela ungene futhi ngomhlinzeki wakho.',
+  socialAuthFailed: 'Ukungena kwezokuxhumana kuhlulekile. Zama futhi noma faka i-imeyili yakho ngezansi.',
   accountFirstNamePrompt: 'Yini igama lakho lokuqala? (isb. Alex)',
   accountFirstNameInvalid: 'Faka igama lakho lokuqala (ngaphandle kwezinombolo noma amakheli e-imeyili).',
   accountLastNamePrompt: 'Futhi yini isibongo sakho? (isb. Johnson)',
@@ -1351,6 +1465,26 @@ const zu: Record<UiKey, string> = {
   voiceListeningLabel: 'Iyalalela… thepha ukuze umise',
   voiceListeningStop: 'Misa ukulalela',
   checkMyAnswers: 'Hlola izimpendulo zami',
+  terminalStepCounter: '{section}/{sections} · {step}/{steps}',
+  terminalPreviewOpen: 'Ukubuka',
+  terminalPreviewClose: 'Vala',
+  terminalPreviewTitle: 'Ukubuka bukhoma',
+  terminalChatOpen: 'Ingxoxo',
+  terminalChatClose: 'Vala',
+  terminalLogTitle: 'Ilog yengxoxo',
+  terminalBack: 'Emuva',
+  terminalNext: 'Okulandelayo',
+  cloneSite: 'Kopa isayithi',
+  clonePanelDescription:
+    'Namathisela noma iyiphi i-URL yewebhusayithi evulelekile ukuze uvakashele amakhasi abalulekile futhi ukhishwe okuqukethwe, bese uqala ukwakha kwe-Cursor okulungisa ibhrendi yakho.',
+  cloneCapturedSummaryTitle: 'Umongo wokungena uhlanganiswe ekwakheni ikhophi',
+  cloneWebsiteUrlLabel: 'I-URL yewebhusayithi',
+  cloneUrlHintPublic: 'Kuphela i-http:// noma i-https:// evulelekile.',
+  cloneAdaptNotesLabel: 'Amanothi okulungisa',
+  cloneAdaptNotesOptional: '(uyazikhethela)',
+  cloneAnalyzeSite: 'Hlaziya isayithi',
+  cloneBackToWizard: 'Buyela emuva e-wizard yengxoxo',
+  cloneAnalyzing: 'Kuvakashelwa amakhasi futhi kuhlaziywa isayithi…',
   answerReviewIntro:
     'Siphakamisa ukulungisa kuphela — akukho okushintsha size uvumele. I-AI yokusetha yamahhala efana nekuxoxa (hhayi ama-edits akho anyangeni).',
   answerReviewReviewing: 'Ihlola izimpendulo zakho…',

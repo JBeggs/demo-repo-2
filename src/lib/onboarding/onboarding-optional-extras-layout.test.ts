@@ -7,6 +7,10 @@ const panelPath = path.join(
   process.cwd(),
   'src/components/onboarding/onboarding-optional-extras-panel.tsx'
 );
+const wizardPath = path.join(
+  process.cwd(),
+  'src/components/onboarding/onboarding-terminal-wizard-view.tsx'
+);
 const appPath = path.join(process.cwd(), 'src/components/onboarding/onboarding-app.tsx');
 
 describe('optional extras panel layout', () => {
@@ -16,17 +20,21 @@ describe('optional extras panel layout', () => {
     assert.ok(panel.includes('data-testid="onboarding-optional-extras-scroll"'));
     assert.ok(panel.includes('data-testid="onboarding-optional-extras-continue"'));
     assert.ok(panel.includes('data-optional-extra-last'));
-    assert.ok(/min-h-\[11rem\] flex-1 overflow-y-auto/.test(panel));
+    assert.ok(/min-h-\[11rem\].*flex-1 overflow-x-hidden overflow-y-auto/.test(panel));
     assert.ok(/sticky bottom-0/.test(panel));
     assert.ok(/min-h-11/.test(panel));
   });
 
-  it('chat card shrinks message list during optional extras so the grid can scroll', () => {
+  it('terminal wizard constrains height so optional extras scrolls inside the viewport', () => {
+    const wizard = readFileSync(wizardPath, 'utf8');
     const app = readFileSync(appPath, 'utf8');
-    assert.ok(app.includes('flex min-h-0 flex-1 flex-col gap-0 overflow-hidden'));
-    assert.ok(app.includes("state.phase === 'optional_extras'"));
-    assert.ok(app.includes('max-h-[min(16svh,110px)]'));
-    assert.ok(app.includes('sm:max-h-[min(28svh,200px)]'));
-    assert.ok(!app.includes('max-h-[min(32vh,240px)] shrink-0'));
+    assert.ok(wizard.includes('flex min-h-0 flex-1 flex-col gap-0 overflow-hidden'));
+    assert.ok(
+      wizard.includes("state.phase === 'optional_extras'") ||
+        wizard.includes("state.phase === 'feature_consent'")
+    );
+    assert.ok(wizard.includes('OnboardingTerminalWizardView'));
+    assert.ok(app.includes('OnboardingTerminalWizardView'));
+    assert.ok(!wizard.includes('max-h-[min(32vh,240px)] shrink-0'));
   });
 });
